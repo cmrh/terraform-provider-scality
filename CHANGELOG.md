@@ -4,6 +4,9 @@ All notable changes to the Scality Terraform Provider are documented in this fil
 
 ## [Unreleased]
 
+### Changed
+- Added tests that keep post-quantum TLS key exchange on. Every client must negotiate the hybrid ML-KEM groups Go offers by default (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`), and the build must not disable them through `GODEBUG`. (#128)
+
 ## [1.3.0] - 2026-11-06
 
 ### Added
