@@ -18,14 +18,14 @@ The provider authenticates via two methods:
 ```hcl
 provider "scality" {
   # IAM API (for accounts, users, groups, buckets)
-  endpoint   = "http://scality.example.com:8080"  # or SCALITY_ENDPOINT
-  access_key = var.admin_ak                        # or SCALITY_ACCESS_KEY
-  secret_key = var.admin_sk                        # or SCALITY_SECRET_KEY
+  endpoint   = "https://scality.example.com"    # or SCALITY_ENDPOINT
+  access_key = var.admin_ak                     # or SCALITY_ACCESS_KEY
+  secret_key = var.admin_sk                     # or SCALITY_SECRET_KEY
 
   # Console API (for console accounts)
-  console_endpoint = "http://scality.example.com:8080"  # or SCALITY_CONSOLE_ENDPOINT
-  console_username = var.console_user                    # or SCALITY_CONSOLE_USERNAME
-  console_password = var.console_pass                    # or SCALITY_CONSOLE_PASSWORD
+  console_endpoint = "https://scality.example.com"  # or SCALITY_CONSOLE_ENDPOINT
+  console_username = var.console_user               # or SCALITY_CONSOLE_USERNAME
+  console_password = var.console_pass               # or SCALITY_CONSOLE_PASSWORD
 
   # Optional
   region               = "us-east-1"  # SigV4 signing region, or SCALITY_REGION (default: us-east-1)
@@ -40,6 +40,8 @@ provider "scality" {
 ```
 
 You only need to configure the APIs you use. An IAM endpoint alone is sufficient for per-account resources (buckets, users, groups). The same endpoint serves the STS, IAM, S3, and superadmin APIs; the load balancer routes each request to the right backend.
+
+Always use `https://` endpoints. Over plain HTTP, requests and responses, including credentials and generated access keys, travel unencrypted, and the provider warns at plan time.
 
 ## Credential Tiers
 
@@ -80,7 +82,7 @@ credentials whenever they omit their own `account_access_key` /
 # Base identity: an IAM user in the management account (not the account root,
 # not the platform superadmin) that has sts:AssumeRole permission.
 provider "scality" {
-  endpoint   = "http://scality.example.com:8080"
+  endpoint   = "https://scality.example.com"
   access_key = var.mgmt_user_ak
   secret_key = var.mgmt_user_sk
 }
@@ -88,7 +90,7 @@ provider "scality" {
 # One aliased provider per customer account, each assuming that account's role.
 provider "scality" {
   alias      = "customer_a"
-  endpoint   = "http://scality.example.com:8080"
+  endpoint   = "https://scality.example.com"
   access_key = var.mgmt_user_ak
   secret_key = var.mgmt_user_sk
 

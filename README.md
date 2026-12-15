@@ -85,12 +85,12 @@ Set credentials via environment variables:
 
 ```bash
 # For IAM and S3 resources
-export SCALITY_ENDPOINT="http://scality.example.com:8080"
+export SCALITY_ENDPOINT="https://scality.example.com"
 export SCALITY_ACCESS_KEY="admin-access-key"
 export SCALITY_SECRET_KEY="admin-secret-key"
 
 # For console account resources
-export SCALITY_CONSOLE_ENDPOINT="http://scality.example.com:8080"
+export SCALITY_CONSOLE_ENDPOINT="https://scality.example.com"
 export SCALITY_CONSOLE_USERNAME="admin"
 export SCALITY_CONSOLE_PASSWORD="password"
 

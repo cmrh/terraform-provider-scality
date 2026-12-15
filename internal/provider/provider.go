@@ -4,8 +4,11 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -171,6 +174,9 @@ func (p *ScalityProvider) Configure(ctx context.Context, req provider.ConfigureR
 		insecureSkipVerify = envVal == "true" || envVal == "1"
 	}
 
+	warnPlainHTTP(&resp.Diagnostics, "endpoint", endpoint)
+	warnPlainHTTP(&resp.Diagnostics, "console_endpoint", consoleEndpoint)
+
 	hasIAMAdminConfig := endpoint != "" && accessKey != "" && secretKey != ""
 	hasIAMEndpoint := endpoint != ""
 	hasConsoleConfig := consoleEndpoint != "" && consoleUsername != "" && consolePassword != ""
@@ -306,4 +312,15 @@ func New(version string) func() provider.Provider {
 			version: version,
 		}
 	}
+}
+
+func warnPlainHTTP(diags *diag.Diagnostics, attr, endpoint string) {
+	if !strings.HasPrefix(strings.ToLower(strings.TrimSpace(endpoint)), "http://") {
+		return
+	}
+	diags.AddAttributeWarning(
+		path.Root(attr),
+		"Unencrypted endpoint",
+		fmt.Sprintf("%s %q uses plain HTTP. Requests and responses, including credentials and generated access keys, are sent unencrypted. Use an https:// endpoint.", attr, endpoint),
+	)
 }

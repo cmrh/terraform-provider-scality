@@ -4,6 +4,9 @@ All notable changes to the Scality Terraform Provider are documented in this fil
 
 ## [Unreleased]
 
+### Added
+- The provider warns at plan time when `endpoint` or `console_endpoint` (or `SCALITY_ENDPOINT` / `SCALITY_CONSOLE_ENDPOINT`) uses plain `http://`, since requests, responses, credentials and generated access keys then travel unencrypted. Documentation examples now use `https://` endpoints. (#129)
+
 ### Changed
 - Added tests that keep post-quantum TLS key exchange on. Every client must negotiate the hybrid ML-KEM groups Go offers by default (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`), and the build must not disable them through `GODEBUG`. (#128)
 
