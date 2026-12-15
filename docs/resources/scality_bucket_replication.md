@@ -17,12 +17,12 @@ Create a `.env` file with credentials for both clusters:
 
 ```bash
 # Source cluster
-SCALITY_ENDPOINT="http://source-cluster:8080"
+SCALITY_ENDPOINT="https://source-cluster"
 SCALITY_ACCESS_KEY="<source-admin-access-key>"
 SCALITY_SECRET_KEY="<source-admin-secret-key>"
 
 # Destination cluster
-TF_VAR_dest_endpoint="http://dest-cluster:8080"
+TF_VAR_dest_endpoint="https://dest-cluster"
 TF_VAR_dest_access_key="<dest-admin-access-key>"
 TF_VAR_dest_secret_key="<dest-admin-secret-key>"
 ```

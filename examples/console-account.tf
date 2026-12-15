@@ -9,7 +9,7 @@ terraform {
 
 provider "scality" {
   # Console API credentials are read from environment variables:
-  # export SCALITY_CONSOLE_ENDPOINT="http://scality.example.com:8080"
+  # export SCALITY_CONSOLE_ENDPOINT="https://scality.example.com"
   # export SCALITY_CONSOLE_USERNAME="admin"
   # export SCALITY_CONSOLE_PASSWORD="your-password"
 }
